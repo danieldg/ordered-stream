@@ -573,8 +573,8 @@ mod test {
             })
         );
 
-        // When both streams provide hints, JoinState::B must combine stream A's hint with B's
-        // buffered item ordering rather than querying stream B twice.
+        // When both streams provide hints, JoinState::B combines stream A's hint with the ordering
+        // of B's buffered item.
         let stream_a = FromStream::with_ordering(
             iter([
                 Message { serial: 1 },
@@ -639,10 +639,10 @@ mod test {
 
         // When stream B is a FromFuture whose single item is buffered in JoinState::B, stream B's
         // own position_hint() is None, but Join still has B's buffered ordering and A's hint.
-        let stream_a = FromStream::with_ordering(
-            iter([Message { serial: 1 }, Message { serial: 5 }]),
-            |m| m.serial,
-        );
+        let stream_a =
+            FromStream::with_ordering(iter([Message { serial: 1 }, Message { serial: 5 }]), |m| {
+                m.serial
+            });
         let stream_b = FromFuture::from(ReadyOrderedFuture(Some((10, Message { serial: 10 }))));
         let joined = join(stream_a, stream_b);
         pin_mut!(joined);

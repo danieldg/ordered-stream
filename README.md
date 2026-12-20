@@ -1,3 +1,13 @@
+# ⚠️ This repository has moved to [z-galaxy/ordered-stream][z-galaxy]
+
+ordered-stream is now developed in the [z-galaxy](https://github.com/z-galaxy) organization, which
+has its full history, and its releases come from there from 0.2.1 on. This repository is no longer
+maintained: please open issues and pull requests at [z-galaxy/ordered-stream][z-galaxy] instead.
+
+[z-galaxy]: https://github.com/z-galaxy/ordered-stream
+
+---
+
 [![](https://docs.rs/ordered-stream/badge.svg)](https://docs.rs/ordered-stream/) [![](https://img.shields.io/crates/v/ordered-stream)](https://crates.io/crates/ordered-stream)
 
 # Streams that produce elements with an associated ordering
